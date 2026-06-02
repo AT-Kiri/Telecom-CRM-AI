@@ -1,0 +1,23 @@
+project:
+  name: telecom-crm-agent
+  version: 0.1.0
+  language: zh-CN
+
+ai_framework:
+  primary: langchain
+  orchestration: langgraph
+  vector_store: chromadb
+  observability: langsmith
+
+model:
+  provider: openai
+  default_model: gpt-4o-mini
+  embedding_model: text-embedding-3-small
+
+database:
+  type: sqlite
+  path: data/crm.db
+
+testing:
+  framework: pytest
+  coverage_threshold: 80

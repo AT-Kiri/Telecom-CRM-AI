@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# 环境变量
+.env
+
+# 测试缓存
+.pytest_cache/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 项目特定
+*.log
+data/raw/
+data/processed/
+EOF
+
+# Claude Code local config
+.claude/
