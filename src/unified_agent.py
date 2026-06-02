@@ -72,8 +72,24 @@ class UnifiedAgent:
     def last_route_name(self) -> str:
         return ROUTE_NAMES.get(self._last_route, self._last_route)
 
+    def _has_active_conversation(self) -> str:
+        """返回正在进行多轮对话的 agent 路由名，没有则返回空字符串。"""
+        if self._retention is not None and self._retention._phase != "idle":
+            return "retention"
+        if self._diagnosis is not None and self._diagnosis._state["step"] not in (
+            "identify",
+            "done",
+        ):
+            return "fault"
+        return ""
+
     def _route(self, message: str) -> str:
-        r = self._llm.invoke(_ROUTER_PROMPT.format(message=message))
+        # 活跃的多轮对话中，简短消息直接保持当前路由，不经过 LLM
+        active = self._has_active_conversation()
+        if active and len(message) <= 4:
+            return active
+
+        r = self._llm.invoke(_ROUTER_PROMPT.format_prompt(message=message))
         text = r.content.strip()
         for line in text.split("\n"):
             line = line.strip()
