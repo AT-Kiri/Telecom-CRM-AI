@@ -25,7 +25,13 @@ Thumbs.db
 *.log
 data/raw/
 data/processed/
-EOF
+
+# SQLite 数据库文件
+*.db
+
+# ChromaDB 向量数据
+data/chroma_db/
+
 
 # Claude Code local config
 .claude/
